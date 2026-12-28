@@ -1,0 +1,106 @@
+@import "tailwindcss";
+/* Explicit content sources: Tailwind v4 automatic detection missed
+   148/354 utilities in the standalone (non-git) tree, so never rely
+   on it here. Paths are relative to this stylesheet. */
+@source "./";
+@source "../index.html";
+@source "../../standalone";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+}
+
+html, body { height: 100%; overscroll-behavior: none; }
+/* Standalone: the Muse SDK normally styles this root wrapper. */
+.hatch-space-root { height: 100%; }
+body { font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.os-root { --radius: 14px; }
+.os-root:fullscreen { width: 100%; height: 100%; }
+.os-root::backdrop { background: #160b24; }
+.os-root[data-theme="dark"] {
+  --bg: #160b24; --surface: #241335; --surface2: #2f1a45; --text: #f6effc;
+  --dim: #c4b2dd; --border: #4a2f6e; --on-accent: #ffffff; --chip: #341d52;
+  --shadow: 0 18px 50px rgba(5, 0, 15, 0.55);
+}
+.os-root[data-theme="light"] {
+  --bg: #f3eafd; --surface: #fffaf2; --surface2: #f6effc; --text: #2a1545;
+  --dim: #6b5585; --border: #d9c6f2; --on-accent: #ffffff; --chip: #efe3fd;
+  --shadow: 0 18px 44px rgba(74, 30, 120, 0.28);
+}
+.os-window { background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
+.os-anim .os-window { animation: win-in 160ms ease-out; }
+@keyframes win-in { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .os-anim .os-window { animation: none; } }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+  font-weight: 600; font-size: 14px; min-height: 36px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn-primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.btn-ghost { border-color: transparent; background: transparent; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text); cursor: pointer; flex: none; }
+.icon-btn:hover { background: var(--chip); }
+.field { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); padding: 8px 10px; font-size: 14px; min-height: 36px; }
+.field::placeholder { color: var(--dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; background: var(--chip); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
+.seg button { padding: 6px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--dim); min-height: 32px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+.menu { position: fixed; z-index: 200; min-width: 200px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 4px; }
+.menu button { display: flex; width: 100%; text-align: left; padding: 9px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 500; min-height: 36px; align-items: center; cursor: pointer; }
+.menu button:hover:not(:disabled) { background: var(--chip); }
+.menu button:disabled { opacity: 0.45; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.desktop-icon { width: 84px; padding: 8px 4px 6px; border-radius: 12px; display: flex; flex-direction: column;
+  align-items: center; gap: 4px; color: #fff7ea; text-shadow: 0 1px 6px rgba(10,0,25,0.8);
+  font-size: 13px; font-weight: 600; cursor: pointer; touch-action: none; user-select: none; }
+.desktop-icon:hover, .desktop-icon:focus-visible { background: rgba(255, 244, 224, 0.16); }
+.dock-btn { position: relative; width: 52px; height: 52px; border-radius: 14px; display: flex;
+  align-items: center; justify-content: center; cursor: pointer; flex: none; }
+.dock-btn:hover { background: rgba(255, 244, 224, 0.18); }
+.dock-btn.focused { background: rgba(255, 244, 224, 0.26); }
+.file-tile { border-radius: 12px; padding: 12px 6px 10px; display: flex; flex-direction: column; align-items: center;
+  gap: 5px; cursor: pointer; border: 1px solid transparent; user-select: none; text-align: center; }
+.file-tile:hover { background: var(--chip); }
+.file-tile.selected { background: var(--chip); border-color: var(--accent); }
+.file-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; user-select: none; }
+.file-row:hover { background: var(--chip); }
+.file-row.selected { background: var(--chip); outline: 1px solid var(--accent); }
+mark { background: #f59e0b; color: #2a1545; border-radius: 2px; }
+
+/* Terminal input: caret shows focus, no outline ring (scoped to this input). */
+.term-input:focus, .term-input:focus-visible { outline: none !important; box-shadow: none; }
+select.field { appearance: auto; }
+
+/* Low-energy mode: bigger targets, higher contrast, reduced motion. */
+.os-low { font-size: 17px; }
+.os-low .btn { min-height: 48px; padding: 10px 16px; font-size: 15px; }
+.os-low .icon-btn { width: 48px; height: 48px; }
+.os-low .field { min-height: 48px; font-size: 16px; }
+.os-low .desktop-icon { width: 96px; font-size: 14px; padding: 12px 4px 10px; }
+.os-low .dock-btn { width: 60px; height: 60px; }
+.os-low .seg button { min-height: 44px; padding: 8px 14px; }
+.os-low .menu button { min-height: 48px; }
+.os-low[data-theme="dark"] { --dim: #e2d4f7; --border: #7a5aa8; --surface: #1d0f30; --surface2: #2a1747; }
+.os-low[data-theme="light"] { --dim: #4a3468; --border: #a98fd0; --text: #1c0b33; }
+.os-low *, .os-low *::before, .os-low *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+}
