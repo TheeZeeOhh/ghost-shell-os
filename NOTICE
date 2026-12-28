@@ -1,0 +1,20 @@
+Ghost Shell OS — attribution
+============================
+
+Ghost Shell OS is a desktop-style Muse Space built from the design and
+specification in BUILD.md and SPEC.md of the upstream muse-os project:
+
+  fuzionix/muse-os — https://github.com/fuzionix/muse-os — tag 1.0.0
+  Licence: MIT (checked against the upstream repository LICENSE).
+
+The upstream guide/spec were read as text; nothing was installed as a
+skill. This tree is an independent implementation with its own visual
+identity (Afro-Gothic plum/amber, fox mark) and additional apps (desk
+apps with a demo seed, Tonight/Cortex/Recovery/Trust/Realms/Relay,
+Internet Browser, Showcase Screenshots, Prompt Library, GitHub Install
+Tree, and PWA install files). Desk content in this tree is an invented
+DEMO seed — no one's personal data ships with it.
+
+This is an unofficial community project. It is not affiliated with or
+endorsed by Meta. "Muse" branding belongs to its respective owners;
+generate your own artwork for your instance.

@@ -1,0 +1,8 @@
+{
+  "description": "Ghost Shell OS: a desktop-style Muse Space with files, terminal, editor, system, trash, desk apps, prompt library, and a GitHub install tree. Ships with a demo desk seed.",
+  "entry": "client/dist/index.html",
+  "name": "Ghost Shell OS",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "ghost-shell-os"
+}
