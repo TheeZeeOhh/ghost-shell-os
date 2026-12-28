@@ -1,5 +1,8 @@
 # Ghost Shell OS
 
+> **Star this repo** to follow the build. Join [r/GhostShellOS](https://reddit.com/r/GhostShellOS)!
+
+
 **A desktop of your own — files, terminal, editor, browser, desks, and
 recovery, owner-only, in one place. V2: the living desktop.**
 
