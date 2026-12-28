@@ -187,7 +187,5 @@ posts, applies, or pays.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). Built from the design/spec in
-[BUILD.md / SPEC.md of fuzionix/muse-os](https://github.com/fuzionix/muse-os)
-(tag 1.0.0, MIT); attribution in [NOTICE](NOTICE). Unofficial community
-project, not affiliated with or endorsed by Meta.
+
+DVUA License v1.0 - see [LICENSE-DVUA.md](LICENSE-DVUA.md). Built from the design/spec in [BUILD.md / SPEC.md of fuzionix/muse-os](https://github.com/fuzionix/muse-os) (tag 1.0.0, upstream MIT); attribution in [NOTICE](NOTICE). Unofficial community project, not affiliated with or endorsed by Meta.
